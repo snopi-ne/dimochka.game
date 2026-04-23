@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NFTDimochka Premium | Кликер + Казино + Магазин</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b0f1c 0%, #1a1f2f 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+            color: #fff;
+            padding: 16px;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 14, 23, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 12px 24px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            margin: 0;
+            background: linear-gradient(135deg, #FFD966, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .coin-panel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #00000066;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .coin-icon {
+            font-size: 28px;
+        }
+
+        .coin-amount {
+            font-size: 28px;
+            font-weight: 800;
+            color: gold;
+            text-shadow: 0 0 4px orange;
+        }
+
+        .user-area {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        button {
+            background: #2a2f3f;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            box-shadow: 0 2px 6px black;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #e6b422, #ffcc44);
+            color: #1e1a0c;
+            font-weight: bold;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: rgba(20, 25, 40, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 20px;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+            transition: 0.2s;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            border-left: 6px solid gold;
+            padding-left: 16px;
+            font-size: 1.6rem;
+        }
+
+        .clicker-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+            margin: 20px 0;
+        }
+
+        .clicker-btn {
+            background: #1e2a3a;
+            font-size: 42px;
+            padding: 18px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.05s linear;
+            box-shadow: 0 8px 0 #0f121c;
+            text-align: center;
+        }
+
+        .clicker-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #0f121c;
+        }
+
+        .shop-items {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .shop-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0e121f;
+            padding: 12px 16px;
+            border-radius: 60px;
+        }
+
+        .casino-area {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .bet-input {
+            background: #010101;
+            border: 1px solid gold;
+            color: white;
+            padding: 10px;
+            border-radius: 40px;
+            width: 120px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .collection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .nft-card {
+            background: linear-gradient(145deg, #2a2418, #1f1b10);
+            border-radius: 24px;
+            padding: 12px;
+            width: 100px;
+            text-align: center;
+            border: 1px solid #ffcd7e;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .nft-card.owned {
+            background: #3c2e1c;
+            border-color: gold;
+            box-shadow: 0 0 8px gold;
+        }
+
+        .admin-panel {
+            background: #0a0c16;
+            border-radius: 32px;
+            padding: 18px;
+            margin-top: 10px;
+            border: 2px solid crimson;
+            display: none;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        input, select {
+            background: #222;
+            border: 1px solid #555;
+            padding: 8px 12px;
+            border-radius: 28px;
+            color: white;
+        }
+
+        .status {
+            background: #000000aa;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="top-bar">
+        <div class="logo"><h1>🎴 NFTDimochka | PREMIUM</h1></div>
+        <div class="coin-panel">
+            <span class="coin-icon">🪙</span>
+            <span class="coin-amount" id="dimochkaCoinsDisplay">0</span>
+        </div>
+        <div class="user-area">
+            <span id="userNameSpan" class="status">Гость</span>
+            <button id="loginBtn">🔐 Вход</button>
+            <button id="registerBtn">📝 Регистр</button>
+            <button id="adminToggleBtn" class="btn-gold">👑 Админ</button>
+        </div>
+    </div>
+
+    <div class="grid-2col">
+        <div class="card">
+            <h2>🐹 Хомячий кликер</h2>
+            <div class="clicker-grid" id="clickerGrid"></div>
+            <button id="playGameBtn" class="btn-gold" style="width:100%">🎲 ИГРАТЬ (30 сек)</button>
+            <div class="status" id="gameTimerStatus">⚡ 30 СЕКУНД готово</div>
+        </div>
+
+        <div class="card">
+            <h2>🎰 КАЗИНО DIMOCHKA</h2>
+            <div class="casino-area">
+                <input type="number" id="betAmount" class="bet-input" value="100" step="50" min="10">
+                <button id="coinFlipBtn" class="btn-gold">🪙 ОРЁЛ/РЕШКА</button>
+                <button id="diceBtn" class="btn-gold">🎲 КУБИК (x2)</button>
+            </div>
+            <div id="casinoResult" class="status" style="margin-top: 12px;">💬 Сделай ставку</div>
+        </div>
+    </div>
+
+    <div class="grid-2col">
+        <div class="card">
+            <h2>🛒 МАГАЗИН УЛУЧШЕНИЙ</h2>
+            <div class="shop-items" id="shopContainer"></div>
+        </div>
+
+        <div class="card">
+            <h2>🃏 КОЛЛЕКЦИЯ КАРТОЧЕК</h2>
+            <div class="collection" id="nftCollection"></div>
+            <div class="status" style="margin-top:8px;">★ Владей уникальными картами Dimochka</div>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+        <h3 style="color:red">🔧 АДМИН-ПАНЕЛЬ (пароль: admin123)</h3>
+        <div class="flex-row">
+            <input type="text" id="adminUser" placeholder="username">
+            <input type="number" id="adminCoins" placeholder="монеты">
+            <button id="adminSetCoinsBtn">💰 Выдать монеты</button>
+            <button id="adminGiveCardBtn" class="btn-gold">💳 Дать все карты юзеру</button>
+            <button id="adminResetGameBtn">⚠️ Сброс ВСЕХ данных</button>
+        </div>
+        <div id="adminMessage" class="status"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- ИГРОВАЯ ЛОГИКА (ПОЛНОСТЬЮ РАБОТАЕТ) ----------
+    let currentUser = null;
+    let gameActive = false;
+    let gameInterval = null;
+    let clickPower = 1;
+
+    const shopItems = [
+        { id: "power1", name: "🐾 Лапа +1", price: 150, effect: (u) => { u.clickBonus = (u.clickBonus || 1) + 1; return u; } },
+        { id: "power2", name: "🦷 Клык +3", price: 400, effect: (u) => { u.clickBonus = (u.clickBonus || 1) + 3; return u; } },
+        { id: "auto", name: "🤖 Автокликер", price: 800, effect: (u) => { u.autoPerSec = (u.autoPerSec || 0) + 1; return u; } }
+    ];
+
+    const allCards = [
+        { id: "cardDimochka", name: "Dimochka OG", emoji: "🐹", price: 500 },
+        { id: "cardGold", name: "Золотой Хомяк", emoji: "🏆", price: 1200 },
+        { id: "cardLucky", name: "Удачливый", emoji: "🍀", price: 800 },
+        { id: "cardGamer", name: "Геймер", emoji: "🎮", price: 1000 },
+        { id: "cardKing", name: "Король клика", emoji: "👑", price: 2000 },
+        { id: "cardCasino", name: "Казино-мастер", emoji: "🎰", price: 1500 },
+        { id: "cardShiny", name: "Блестящий", emoji: "✨", price: 950 },
+        { id: "cardDark", name: "Тёмный Dimochka", emoji: "🌙", price: 1750 }
+    ];
+
+    function saveUserData() {
+        if (currentUser) {
+            localStorage.setItem(`user_${currentUser.username}`, JSON.stringify({
+                username: currentUser.username,
+                coins: currentUser.coins,
+                cardsOwned: currentUser.cardsOwned,
+                upgrades: currentUser.upgrades,
+                clickBonus: currentUser.clickBonus,
+                autoPerSec: currentUser.autoPerSec
+            }));
+        }
+    }
+
+    function loadUserData(username) {
+        const raw = localStorage.getItem(`user_${username}`);
+        if (raw) {
+            const data = JSON.parse(raw);
+            return {
+                username: data.username,
+                coins: data.coins,
+                cardsOwned: data.cardsOwned || [],
+                upgrades: data.upgrades || [],
+                clickBonus: data.clickBonus || 1,
+                autoPerSec: data.autoPerSec || 0
+            };
+        }
+        return null;
+    }
+
+    function createNewUser(username) {
+        return {
+            username: username,
+            coins: 1000,
+            cardsOwned: [],
+            upgrades: [],
+            clickBonus: 1,
+            autoPerSec: 0
+        };
+    }
+
+    function registerUser(username) {
+        if (!username.trim()) return false;
+        if (localStorage.getItem(`user_${username}`)) return false;
+        const newUser = createNewUser(username);
+        localStorage.setItem(`user_${username}`, JSON.stringify(newUser));
+        currentUser = newUser;
+        syncUI();
+        return true;
+    }
+
+    function loginUser(username) {
+        const data = loadUserData(username);
+        if (data) {
+            currentUser = data;
+            syncUI();
+            return true;
+        }
+        return false;
+    }
+
+    function logout() {
+        if (currentUser) saveUserData();
+        currentUser = null;
+        syncUI();
+    }
+
+    function syncUI() {
+        if (!currentUser) {
+            document.getElementById("dimochkaCoinsDisplay").innerText = "0";
+            document.getElementById("userNameSpan").innerHTML = "Гость";
+            renderShop();
+            renderCards();
+            return;
+        }
+        document.getElementById("dimochkaCoinsDisplay").innerText = Math.floor(currentUser.coins);
+        document.getElementById("userNameSpan").innerHTML = `👤 ${currentUser.username}`;
+        clickPower = (currentUser.clickBonus || 1);
+        renderShop();
+        renderCards();
+        saveUserData();
+        if (window.autoInterval) clearInterval(window.autoInterval);
+        window.autoInterval = setInterval(() => {
+            if (currentUser && (currentUser.autoPerSec > 0)) {
+                currentUser.coins += currentUser.autoPerSec;
+                if (currentUser.coins < 0) currentUser.coins = 0;
+                document.getElementById("dimochkaCoinsDisplay").innerText = Math.floor(currentUser.coins);
+                saveUserData();
+            }
+        }, 1000);
+    }
+
+    function renderShop() {
+        const container = document.getElementById("shopContainer");
+        if (!container) return;
+        if (!currentUser) {
+            container.innerHTML = `<div class="status">🔒 Войдите, чтобы покупать</div>`;
+            return;
+        }
+        container.innerHTML = "";
+        shopItems.forEach(item => {
+            const owned = (currentUser.upgrades || []).includes(item.id);
+            const div = document.createElement("div");
+            div.className = "shop-row";
+            div.innerHTML = `
+                <span><strong>${item.name}</strong> +💰 ${item.price} монет</span>
+                <button class="${owned ? '' : 'btn-gold'}" data-id="${item.id}" ${owned ? 'disabled' : ''}>${owned ? '✅ Куплено' : `Купить за ${item.price}`}</button>
+            `;
+            if (!owned) {
+                const btn = div.querySelector("button");
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    if (currentUser.coins >= item.price) {
+                        currentUser.coins -= item.price;
+                        if (!currentUser.upgrades) currentUser.upgrades = [];
+                        currentUser.upgrades.push(item.id);
+                        currentUser = item.effect(currentUser);
+                        syncUI();
+                        showToast(`Куплено: ${item.name}!`);
+                    } else {
+                        showToast("Не хватает монет!");
+                    }
+                });
+            }
+            container.appendChild(div);
+        });
+    }
+
+    function renderCards() {
+        const container = document.getElementById("nftCollection");
+        if (!container) return;
+        if (!currentUser) {
+            container.innerHTML = `<div class="status">🔓 Войдите для коллекции карт</div>`;
+            return;
+        }
+        container.innerHTML = "";
+        allCards.forEach(card => {
+            const owned = currentUser.cardsOwned.includes(card.id);
+            const cardDiv = document.createElement("div");
+            cardDiv.className = `nft-card ${owned ? 'owned' : ''}`;
+            cardDiv.innerHTML = `
+                <div style="font-size:36px">${card.emoji}</div>
+                <div style="font-weight:bold;font-size:12px">${card.name}</div>
+                <div style="font-size:10px">${owned ? '✔️ Владелец' : `${card.price}🪙`}</div>
+            `;
+            if (!owned) {
+                cardDiv.style.cursor = "pointer";
+                cardDiv.addEventListener("click", () => {
+                    if (currentUser.coins >= card.price) {
+                        currentUser.coins -= card.price;
+                        currentUser.cardsOwned.push(card.id);
+                        syncUI();
+                        showToast(`🎉 Получена карта ${card.name}!`);
+                    } else {
+                        showToast("❌ Недостаточно монет");
+                    }
+                });
+            }
+            container.appendChild(cardDiv);
+        });
+    }
+
+    function initClicker() {
+        const grid = document.getElementById("clickerGrid");
+        grid.innerHTML = "";
+        for (let i = 0; i < 9; i++) {
+            const btn = document.createElement("div");
+            btn.className = "clicker-btn";
+            btn.innerHTML = "🐹";
+            btn.addEventListener("click", () => {
+                if (!currentUser) { showToast("Зарегистрируйтесь!"); return; }
+                const gain = clickPower;
+                currentUser.coins += gain;
+                syncUI();
+                btn.style.transform = "scale(0.9)";
+                setTimeout(() => btn.style.transform = "", 100);
+            });
+            grid.appendChild(btn);
+        }
+    }
+
+    function startGame30sec() {
+        if (!currentUser) { showToast("Нужен аккаунт!"); return; }
+        if (gameActive) { showToast("Игра уже активна!"); return; }
+        gameActive = true;
+        let clicks = 0;
+        const statusDiv = document.getElementById("gameTimerStatus");
+        statusDiv.innerHTML = "⏳ 30 СЕКУНД — КЛИКАЙ! 🐹";
+        let timeLeft = 30;
+        const timerInterval = setInterval(() => {
+            if (!gameActive) {
+                clearInterval(timerInterval);
+                return;
+            }
+            timeLeft--;
+            statusDiv.innerHTML = `⏱️ ${timeLeft} сек | Кликов: ${clicks}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                gameActive = false;
+                const reward = clicks * 5;
+                currentUser.coins += reward;
+                syncUI();
+                statusDiv.innerHTML = `✅ Игра окончена! +${reward} монет (кликов ${clicks})`;
+            }
+        }, 1000);
+        const clickHandler = (e) => {
+            if (!gameActive) {
+                document.removeEventListener("click", clickHandler);
+                return;
+            }
+            if (e.target.closest('.clicker-btn')) {
+                clicks++;
+                statusDiv.innerHTML = `⏱️ ${timeLeft} сек | Кликов: ${clicks}`;
+            }
+        };
+        document.addEventListener("click", clickHandler);
+        setTimeout(() => {
+            gameActive = false;
+            document.removeEventListener("click", clickHandler);
+        }, 30000);
+    }
+
+    function casinoCoinFlip(bet) {
+        if (!currentUser) return "🔒 Войдите!";
+        if (currentUser.coins < bet) return "❌ Не хватает монет";
+        const isWin = Math.random() < 0.5;
+        if (isWin) {
+            currentUser.coins += bet;
+            syncUI();
+            return `🪙 ОРЁЛ! Вы выиграли +${bet} монет!`;
+        } else {
+            currentUser.coins -= bet;
+            syncUI();
+            return `🪙 РЕШКА! Вы проиграли ${bet} монет.`;
+        }
+    }
+
+    function casinoDice(bet) {
+        if (!currentUser) return "🔒 Войдите!";
+        if (currentUser.coins < bet) return "❌ Не хватает монет";
+        const dice = Math.floor(Math.random() * 6) + 1;
+        if (dice >= 4) {
+            let winAmount = bet * 2;
+            currentUser.coins += winAmount;
+            syncUI();
+            return `🎲 Выпало ${dice}! ВЫИГРЫШ x2! +${winAmount} монет!`;
+        } else {
+            currentUser.coins -= bet;
+            syncUI();
+            return `🎲 Выпало ${dice}. Проигрыш -${bet} монет.`;
+        }
+    }
+
+    function showToast(msg) {
+        let toast = document.createElement("div");
+        toast.innerText = msg;
+        toast.style.position = "fixed";
+        toast.style.bottom = "20px";
+        toast.style.left = "20px";
+        toast.style.backgroundColor = "#000000cc";
+        toast.style.color = "gold";
+        toast.style.padding = "12px 20px";
+        toast.style.borderRadius = "40px";
+        toast.style.zIndex = "9999";
+        toast.style.backdropFilter = "blur(8px)";
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // АДМИН-ПАНЕЛЬ
+    let adminAuthorized = false;
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+        if (!adminAuthorized) {
+            const pwd = prompt("Введите пароль администратора:");
+            if (pwd === "admin123") {
+                adminAuthorized = true;
+                document.getElementById("adminPanel").classList.add("show");
+                showToast("Админ-режим активирован");
+            } else {
+                showToast("Неверный пароль!");
+            }
+        } else {
+            document.getElementById("adminPanel").classList.toggle("show");
+        }
+    });
+    document.getElementById("adminSetCoinsBtn").addEventListener("click", () => {
+        if (!adminAuthorized) return;
+        const username = document.getElementById("adminUser").value.trim();
+        const coins = parseInt(document.getElementById("adminCoins").value);
+        if (!username || isNaN(coins)) { showToast("Введите имя и сумму"); return; }
+        const target = loadUserData(username);
+        if (target) {
+            target.coins += coins;
+            localStorage.setItem(`user_${username}`, JSON.stringify(target));
+            if (currentUser && currentUser.username === username) {
+                currentUser.coins = target.coins;
+                syncUI();
+            }
+            showToast(`➕ ${username} +${coins} монет`);
+        } else {
+            showToast("Пользователь не найден");
+        }
+    });
+    document.getElementById("adminGiveCardBtn").addEventListener("click", () => {
+        if (!adminAuthorized) return;
+        const username = document.getElementById("adminUser").value.trim();
+        if (!username) { showToast("Введите имя"); return; }
+        const target = loadUserData(username);
+        if (target) {
+            const allIds = allCards.map(c => c.id);
+            target.cardsOwned = [...new Set([...target.cardsOwned, ...allIds])];
+            localStorage.setItem(`user_${username}`, JSON.stringify(target));
+            if (currentUser && currentUser.username === username) {
+                currentUser.cardsOwned = target.cardsOwned;
+                syncUI();
+            }
+            showToast(`💎 Все карты выданы ${username}`);
+        } else showToast("Юзер не найден");
+    });
+    document.getElementById("adminResetGameBtn").addEventListener("click", () => {
+        if (!adminAuthorized) return;
+        if (confirm("СБРОСИТЬ ВСЕ ДАННЫЕ ПОЛЬЗОВАТЕЛЕЙ?")) {
+            localStorage.clear();
+            currentUser = null;
+            syncUI();
+            showToast("Полный сброс выполнен");
+            location.reload();
+        }
+    });
+
+    // КНОПКИ
+    document.getElementById("loginBtn").onclick = () => {
+        const name = prompt("Введите username для входа:");
+        if (name && loginUser(name)) showToast(`Добро пожаловать, ${name}`);
+        else showToast("Пользователь не найден");
+    };
+    document.getElementById("registerBtn").onclick = () => {
+        const name = prompt("Новый логин:");
+        if (name && registerUser(name)) showToast(`Аккаунт ${name} создан +1000 монет 🎉`);
+        else if(name) showToast("Имя уже занято");
+    };
+    document.getElementById("playGameBtn").onclick = startGame30sec;
+    document.getElementById("coinFlipBtn").onclick = () => {
+        let bet = parseInt(document.getElementById("betAmount").value);
+        if (isNaN(bet) || bet < 1) bet = 100;
+        const res = casinoCoinFlip(bet);
+        document.getElementById("casinoResult").innerText = res;
+    };
+    document.getElementById("diceBtn").onclick = () => {
+        let bet = parseInt(document.getElementById("betAmount").value);
+        if (isNaN(bet) || bet < 1) bet = 100;
+        const res = casinoDice(bet);
+        document.getElementById("casinoResult").innerText = res;
+    };
+
+    initClicker();
+    syncUI();
+    setInterval(() => { if (currentUser) syncUI(); }, 500);
+</script>
+</body>
+</html>
